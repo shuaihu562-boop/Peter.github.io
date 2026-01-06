@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看广告赚零花钱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0f2f5;
+            font-family: "Arial", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        .title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        #adBtn {
+            width: 100%;
+            height: 65px;
+            background-color: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 35px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #adBtn:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+        #adBtn:active {
+            transform: scale(0.98);
+        }
+        .tip-text {
+            margin-top: 30px;
+            font-size: 16px;
+            color: #666;
+        }
+        .income-hint {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">老子的广告赚钱工具</div>
+        <button id="adBtn">点击看广告赚佣金</button>
+        <div class="tip-text" id="tip">准备就绪，点击按钮开始~</div>
+        <div class="income-hint">单条0.04-0.1元，每日20-30条稳赚1-3元</div>
+    </div>
+
+    <script>
+        const adBtn = document.getElementById('adBtn');
+        const tip = document.getElementById('tip');
+
+        adBtn.addEventListener('click', () => {
+            // 禁用按钮防止重复点击
+            adBtn.disabled = true;
+            tip.textContent = '广告正在加载中...请稍候';
+
+            // --------------------------
+            
+            // --------------------------
+            setTimeout(() => {
+                tip.textContent = '广告观看完成！佣金已统计~';
+                adBtn.disabled = false;
+                // 延迟1秒恢复提示，方便下次操作
+                setTimeout(() => {
+                    tip.textContent = '准备就绪，点击按钮开始~';
+                }, 1000);
+            }, 3000);
+            // --------------------------
+            // 广告代码结束位置
+            // --------------------------
+        });
+    </script>
+</body>
+</html>
